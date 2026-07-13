@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bartłomiej Lempart | Portfolio</title>
+    
+    <!-- Czcionki i Ikony -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ZMIENNE I MOTYWY --- */
+        :root {
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --blue: #3b82f6;
+            --text: #f1f5f9;
+            --dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode {
+            --bg: #f8fafc;
+            --card: rgba(255, 255, 255, 0.9);
+            --blue: #2563eb;
+            --text: #1e293b;
+            --dim: #64748b;
+            --border: rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- RESET I PODSTAWY --- */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 50px 20px; 
+        }
+
+        .mesh {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1;
+            background: radial-gradient(circle at 0% 0%, var(--blue), transparent 25%);
+            opacity: 0.15;
+        }
+
+        /* --- NAWIGACJA --- */
+        nav {
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            padding: 15px 0;
+            background: var(--bg); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border); 
+            z-index: 1000;
+        }
+
+        .nav-flex { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        .logo { 
+            font-weight: 800; 
+            color: var(--blue); 
+            font-size: 1.4rem; 
+        }
+
+        .links { 
+            display: flex; 
+            gap: 20px; 
+            list-style: none; 
+            align-items: center; 
+        }
+
+        .links a { 
+            text-decoration: none; 
+            color: var(--dim); 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+        }
+
+        .links a:hover { 
+            color: var(--blue); 
+        }
+
+        .t-btn {
+            background: var(--card); 
+            border: 1px solid var(--border);
+            color: var(--blue); 
+            padding: 8px 12px; 
+            border-radius: 8px; 
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            min-height: 85vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            padding: 100px 0 40px;
+        }
+
+        .hero h1 { 
+            font-size: clamp(2.2rem, 8vw, 4rem); 
+            font-weight: 800; 
+            margin: 15px 0; 
+            line-height: 1.1; 
+        }
+
+        .badge { 
+            background: rgba(59, 130, 246, 0.1); 
+            color: var(--blue); 
+            padding: 6px 15px; 
+            border-radius: 50px; 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+        }
+
+        .type-wrap { 
+            display: flex; 
+            justify-content: center; 
+            max-width: 100%; 
+            overflow: hidden; 
+        }
+
+        .type-anim {
+            color: var(--dim); 
+            border-right: 2px solid var(--blue);
+            white-space: nowrap; 
+            overflow: hidden; 
+            width: 0;
+            animation: typing 3.5s steps(40, end) forwards, blink 0.75s step-end infinite;
+            font-size: clamp(0.75rem, 3vw, 1.1rem);
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--blue) } }
+
+        /* --- SEKCJE OGÓLNE --- */
+        section { 
+            padding: 80px 0; 
+            opacity: 0; 
+            transform: translateY(20px); 
+            transition: 0.7s; 
+        }
+
+        section.show { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        .s-title { 
+            font-size: 1.6rem; 
+            margin-bottom: 35px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+
+        .s-title::after { 
+            content: ""; 
+            height: 1px; 
+            flex-grow: 1; 
+            background: var(--border); 
+        }
+
+        /* --- UMIEJĘTNOŚCI --- */
+        .s-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .s-card { 
+            background: var(--card); 
+            padding: 25px; 
+            border-radius: 18px; 
+            border: 1px solid var(--border); 
+        }
+
+        .s-card h3 { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            margin-bottom: 20px; 
+            color: var(--blue); 
+            font-size: 1.1rem; 
+        }
+
+        .tags { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 8px; 
+        }
+
+        .tag {
+            background: rgba(148, 163, 184, 0.1); 
+            padding: 6px 12px; 
+            border-radius: 8px;
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            position: relative;
+        }
+
+        .tag:hover { 
+            background: var(--blue); 
+            color: white; 
+        }
+
+        .tag::after {
+            content: attr(data-level); 
+            position: absolute; 
+            top: -30px; 
+            left: 50%;
+            transform: translateX(-50%); 
+            background: var(--text); 
+            color: var(--bg);
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-size: 0.7rem; 
+            opacity: 0; 
+            transition: 0.2s; 
+            pointer-events: none;
+        }
+
+        .tag:hover::after { 
+            opacity: 1; 
+            top: -35px; 
+        }
+
+        /* --- EDUKACJA --- */
+        .edu-box { 
+            background: var(--card); 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 15px; 
+            border-left: 4px solid var(--blue); 
+        }
+
+        .edu-flex { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            gap: 10px; 
+            margin-bottom: 8px; 
+        }
+
+        .accent { 
+            color: var(--blue); 
+            font-weight: 700; 
+        }
+
+        /* --- ZAINTERESOWANIA --- */
+        .i-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); 
+            gap: 15px; 
+        }
+
+        .i-card {
+            background: var(--card); 
+            padding: 20px; 
+            border-radius: 20px; 
+            border: 1px solid var(--border);
+            text-align: center; 
+            transition: 0.3s;
+        }
+
+        .i-card i { 
+            font-size: 1.8rem; 
+            color: var(--blue); 
+            margin-bottom: 10px; 
+            display: block; 
+        }
+
+        .i-card p { 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+        }
+
+        .i-card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--blue); 
+        }
+
+        /* --- KONTAKT --- */
+        .c-links { 
+            display: flex; 
+            gap: 15px; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+
+        .c-item, .copy-box {
+            background: var(--card); 
+            padding: 12px 25px; 
+            border-radius: 50px;
+            border: 1px solid var(--border); 
+            cursor: pointer; 
+            text-decoration: none; 
+            color: inherit;
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            position: relative; 
+            font-weight: 600;
+        }
+
+        .tip {
+            position: absolute; 
+            bottom: -40px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: var(--blue); 
+            color: white; 
+            padding: 4px 10px; 
+            border-radius: 5px;
+            font-size: 0.7rem; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: 0.3s;
+        }
+
+        .copy-box:hover .tip { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+
+        .tip.done { 
+            background: #10b981; 
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 50px 20px; 
+            color: var(--dim); 
+            font-size: 0.8rem; 
+        }
+
+        /* --- MEDIA QUERIES (MOBILE) --- */
+        @media (max-width: 768px) {
+            .links { display: none; }
+            section { padding: 50px 0; }
+            .s-title { font-size: 1.4rem; }
+            .edu-flex { flex-direction: column; }
+            .c-links { flex-direction: column; align-items: stretch; }
+            .c-item, .copy-box { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .i-grid { grid-template-columns: 1fr 1fr; }
+            .hero { padding-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh"></div>
+
+    <!-- NAWIGACJA -->
+    <nav>
+        <div class="container nav-flex">
+            <div class="logo">LEM.PART</div>
+            <ul class="links">
+                <li><a href="#o-mnie">O mnie</a></li>
+                <li><a href="#umiejetnosci">Umiejętności</a></li>
+                <li><a href="#edukacja">Edukacja</a></li>
+                <li><a href="#zainteresowania">Zainteresowania</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <button onclick="toggleTheme()" class="t-btn" id="t-icon" aria-label="Zmień motyw">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero container">
+        <span class="badge">Dostępny na staż / praktyki</span>
+        <h1>Bartłomiej Lempart</h1>
+        <div class="type-wrap">
+            <div class="type-anim">Student Informatyki • Technik Informatyk • Web Developer</div>
+        </div>
+    </header>
+
+    <!-- O MNIE -->
+    <section id="o-mnie" class="container">
+        <h2 class="s-title"><i class="fa-solid fa-user-astronaut"></i> O mnie</h2>
+        <p>
+            Jestem studentem I roku Informatyki na <strong>Politechnice Koszalińskiej</strong>. 
+            Łączę wiedzę teoretyczną ze studiów z praktycznym doświadczeniem zdobytym w technikum. 
+            Specjalizuję się w technologiach webowych oraz serwisowaniu infrastruktury IT.
+        </p>
+    </section>
+
+    <!-- UMIEJĘTNOŚCI -->
+    <section id="umiejetnosci" class="container">
+        <h2 class="s-title"><i class="fa-solid fa-layer-group"></i> Umiejętności</h2>
+        <div class="s-grid">
+            <div class="s-card">
+                <h3><i class="fa-solid fa-code"></i> Programowanie</h3>
+                <div class="tags">
+                    <span class="tag" data-level="Dobry">HTML5 / CSS3</span>
+                    <span class="tag" data-level="Dobry">JavaScript</span>
+                    <span class="tag" data-level="Średni">PHP</span>
+                    <span class="tag" data-level="Dobry">C++</span>
+                    <span class="tag" data-level="Dobry">MySQL</span>
+                </div>
+            </div>
+            <div class="s-card">
+                <h3><i class="fa-solid fa-screwdriver-wrench"></i> Narzędzia</h3>
+                <div class="tags">
+                    <span class="tag" data-level="Dobry">WordPress</span>
+                    <span class="tag" data-level="Dobry">VS Code</span>
+                    <span class="tag" data-level="Średni">Git</span>
+                    <span class="tag" data-level="Dobry">Notepad++</span>
+                </div>
+            </div>
+            <div class="s-card">
+                <h3><i class="fa-solid fa-palette"></i> Projektowanie</h3>
+                <div class="tags">
+                    <span class="tag" data-level="Dobry">Canva</span>
+                    <span class="tag" data-level="Dobry">GIMP</span>
+                    <span class="tag" data-level="Podstawy">Figma</span>
+                    <span class="tag" data-level="Dobry">RWD</span>
+                </div>
+            </div>
+            <div class="s-card">
+                <h3><i class="fa-solid fa-microchip"></i> Hardware & OS</h3>
+                <div class="tags">
+                    <span class="tag" data-level="Ekspert">Serwis PC</span>
+                    <span class="tag" data-level="Dobry">Windows</span>
+                    <span class="tag" data-level="Podstawy">Linux</span>
+                </div>
+            </div>
+            <div class="s-card">
+                <h3><i class="fa-solid fa-circle-plus"></i> Inne</h3>
+                <div class="tags">
+                    <span class="tag" data-level="Super">Prawo jazdy kat. B</span>
+                    <span class="tag" data-level="B1">Angielski</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUKACJA -->
+    <section id="edukacja" class="container">
+        <h2 class="s-title"><i class="fa-solid fa-graduation-cap"></i> Edukacja</h2>
+        <div class="edu-box">
+            <div class="edu-flex">
+                <h3>Politechnika Koszalińska</h3>
+                <span class="badge">2025 - Obecnie</span>
+            </div>
+            <p class="accent">Informatyka • Studia Inżynierskie</p>
+            <p>Ukończony pierwszy rok studiów.</p>
+        </div>
+        <div class="edu-box">
+            <div class="edu-flex">
+                <h3>PZS nr 2 w Kościerzynie</h3>
+                <span class="badge">2020 - 2025</span>
+            </div>
+            <p class="accent">Technik Informatyk</p>
+            <p>Zdane egzaminy zawodowe INF.02 oraz INF.03. Wynik bardzo dobry.</p>
+        </div>
+    </section>
+
+    <!-- ZAINTERESOWANIA -->
+    <section id="zainteresowania" class="container">
+        <h2 class="s-title"><i class="fa-solid fa-heart"></i> Zainteresowania</h2>
+        <div class="i-grid">
+            <div class="i-card"><i class="fa-solid fa-pen-ruler"></i><p>Tworzenie stron WWW</p></div>
+            <div class="i-card"><i class="fa-solid fa-rocket"></i><p>Trendy Webdesignu</p></div>
+            <div class="i-card"><i class="fa-solid fa-brain"></i><p>Nowe języki kodowania</p></div>
+            <div class="i-card"><i class="fa-solid fa-gamepad"></i><p>E-sport i gry</p></div>
+            <div class="i-card"><i class="fa-solid fa-microchip"></i><p>Składanie komputerów</p></div>
+            <div class="i-card"><i class="fa-solid fa-scroll"></i><p>Historia</p></div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="container">
+        <h2 class="s-title" style="justify-content: center;">Kontakt</h2>
+        <div class="c-links">
+            <div class="copy-box" onclick="doCopy()">
+                <i class="fa-solid fa-envelope"></i>
+                <span id="mail">501_bar_lam@wp.pl</span>
+                <i class="fa-regular fa-copy" style="font-size: 0.9rem; opacity: 0.6;"></i>
+                <span class="tip" id="tip">Kliknij, aby skopiować</span>
+            </div>
+            <a href="tel:+48720875261" class="c-item">
+                <i class="fa-solid fa-phone"></i> +48 720 875 261
+            </a>
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer>
+        <p>&copy; 2024 Bartłomiej Lempart | Portfolio Informatyka</p>
+    </footer>
+
+    <!-- SKRYPTY -->
+    <script>
+        // Funkcja zmiany motywu
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const icon = document.querySelector('#t-icon i');
+            if(document.body.classList.contains('light-mode')) {
+                icon.className = 'fa-solid fa-sun';
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Wczytywanie zapisanego motywu
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            document.querySelector('#t-icon i').className = 'fa-solid fa-sun';
+        }
+
+        // Funkcja kopiowania emaila
+        function doCopy() {
+            const m = document.getElementById('mail').innerText;
+            const t = document.getElementById('tip');
+            navigator.clipboard.writeText(m).then(() => {
+                t.innerText = "Skopiowano!";
+                t.classList.add('done');
+                setTimeout(() => {
+                    t.innerText = "Kliknij, aby skopiować";
+                    t.classList.remove('done');
+                }, 2000);
+            });
+        }
+
+        // Animacja pojawiania się sekcji
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if(e.isIntersecting) e.target.classList.add('show');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(s => obs.observe(s));
+    </script>
+</body>
+</html>
